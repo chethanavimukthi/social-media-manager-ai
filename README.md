@@ -1,5 +1,9 @@
 # Social Media Manager AI
 
+> **This is the `github-pages` branch: a frozen, demo-only static build** that is published to GitHub Pages.
+> Active development happens on `main`, which deploys to Vercel. Do not merge `main` into this branch:
+> the full-stack app cannot be statically exported.
+
 AI-powered personal social media manager and analytics assistant.
 
 > **Status: frontend prototype.** All data is mock/demo data (`src/lib/mock-data.ts`).

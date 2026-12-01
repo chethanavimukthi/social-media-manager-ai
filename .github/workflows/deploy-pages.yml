@@ -1,8 +1,11 @@
 name: Deploy to GitHub Pages
 
+# Frozen demo site. This branch (`github-pages`) holds the static, demo-only version of the app
+# that is published to GitHub Pages. `main` now targets Vercel (full-stack) and no longer
+# deploys here. Only push to this branch to update the public demo.
 on:
   push:
-    branches: [main]
+    branches: [github-pages]
   workflow_dispatch:
 
 permissions:
