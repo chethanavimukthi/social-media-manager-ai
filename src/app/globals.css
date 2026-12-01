@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Surfaces */
+  --color-canvas: #0a0b0d;
+  --color-surface: #111316;
+  --color-surface-2: #16191d;
+  --color-surface-3: #1c2025;
+  --color-line: #23272d;
+  --color-line-strong: #2e333a;
+
+  /* Ink */
+  --color-ink: #eceef0;
+  --color-ink-2: #a3a9b1;
+  --color-ink-3: #6b727b;
+
+  /* Accent */
+  --color-mint: #5ae9a4;
+  --color-mint-strong: #3fd68e;
+  --color-mint-soft: rgb(90 233 164 / 0.12);
+
+  /* Status */
+  --color-positive: #5ae9a4;
+  --color-negative: #f87171;
+  --color-warning: #f5c451;
+
+  /* Platform identity (validated categorical palette for the dark surface) */
+  --color-youtube: #f2555a;
+  --color-instagram: #a066e8;
+  --color-facebook: #5b8def;
+  --color-tiktok: #c27a22;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(90 233 164 / 0.3);
+}
+
+/* Quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2e333a transparent;
+}
+
+/* Recharts: remove the default focus outline on the svg wrapper */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
