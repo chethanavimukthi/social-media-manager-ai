@@ -18,14 +18,17 @@ npm run build    # production build
 npm run lint     # type-check
 ```
 
-## Deployment (GitHub Pages)
+## Deployment
 
-The site is a static export (`output: "export"` → `out/`) deployed by
-`.github/workflows/deploy-pages.yml` on every push to `main`.
+| Where | Branch | What it is |
+|---|---|---|
+| **Vercel** | `main` → production, other branches → preview URLs | The full-stack app (server rendering, future API routes, login). Deployed by Vercel's GitHub integration. |
+| **GitHub Pages** | `github-pages` | A frozen, demo-only static export of the original prototype. Deployed by that branch's own `deploy-pages.yml`. |
 
-GitHub Pages serves it under `/social-media-manager-ai/`. That base path is applied **only** when
-`GITHUB_PAGES=true` (set by the workflow), so `npm run dev` and a plain `npm run build` still serve from `/`.
-To preview the Pages build locally: `GITHUB_PAGES=true npm run build`, then serve `out/` under `/social-media-manager-ai/`.
+`main` no longer uses `output: "export"`, because API routes, cookies and `proxy.ts` need a server.
+Don't merge `main` into `github-pages`. That branch keeps its own static-export config.
+
+`.github/workflows/ci.yml` type-checks and builds every pull request and every push to `main`.
 
 ## Pages
 
